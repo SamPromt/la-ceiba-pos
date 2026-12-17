@@ -22,11 +22,11 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Configurar Java 17 (para Android Gradle)
+      - name: Configurar Java 21 (para Android Gradle / Capacitor)
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Instalar dependencias y compilar Web
         run: |

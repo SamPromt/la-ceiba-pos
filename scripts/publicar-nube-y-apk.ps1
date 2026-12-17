@@ -1,4 +1,4 @@
-﻿# Script automático para:
+# Script automático para:
 # 1. Subir La Ceiba POS a tu GitHub
 # 2. Compilar el .APK gratis en la nube (GitHub Actions)
 # 3. Abrir el despliegue en 1 clic GRATIS en Render.com (sin tener el PC prendido)
