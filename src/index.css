@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ceiba-bg-1: #ecfdf5;
+    --ceiba-bg-2: #d1fae5;
+    --ceiba-bg-3: #f0fdfa;
+    --ceiba-emerald: #059669;
+    --ceiba-deep: #064e3b;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #064e3b;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(52, 211, 153, 0.28), transparent 42%),
+      radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.22), transparent 38%),
+      radial-gradient(circle at 50% 92%, rgba(110, 231, 183, 0.30), transparent 48%),
+      linear-gradient(145deg, #ecfdf5 0%, #f0fdfa 48%, #d1fae5 100%);
+    background-attachment: fixed;
+  }
+}
+
+/* Organic Glassmorphism Surfaces */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 10px 30px -12px rgba(6, 78, 59, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 6px 20px -8px rgba(6, 78, 59, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.glass-emerald {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.88), rgba(5, 150, 105, 0.92));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(167, 243, 208, 0.45);
+  box-shadow:
+    0 10px 24px -8px rgba(5, 150, 105, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  transition: all 0.18s ease;
+}
+
+.glass-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.95);
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(6, 78, 59, 0.04);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(5, 150, 105, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(5, 150, 105, 0.48);
+}

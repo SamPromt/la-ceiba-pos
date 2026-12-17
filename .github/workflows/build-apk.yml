@@ -1,0 +1,52 @@
+name: Compilar APK Android (La Ceiba POS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: 'URL opcional de servidor gratis (ej. https://la-ceiba-pos.onrender.com). Déjalo vacío para configurarlo dentro de la app.'
+        required: false
+        default: ''
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Configurar Java 17 (para Android Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Instalar dependencias y compilar Web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Instalar Capacitor y preparar proyecto Android
+        run: |
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap add android || true
+          npx cap sync android
+
+      - name: Compilar La-Ceiba-POS.apk
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Publicar APK listo para descarga directa
+        uses: actions/upload-artifact@v4
+        with:
+          name: La-Ceiba-POS-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk

@@ -1,0 +1,12 @@
+# Despliegue en 1 clic GRATIS en Render.com (sin tener el PC prendido en casa)
+services:
+  - type: web
+    name: la-ceiba-pos
+    runtime: docker
+    plan: free
+    envVars:
+      - key: PORT
+        value: "3001"
+      - key: CEIBA_DATA_DIR
+        value: "/app/data"
+    healthCheckPath: /api/health
